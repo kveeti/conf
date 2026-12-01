@@ -1,4 +1,4 @@
-{ config, lib, pkgs, inputs, keys, ... }:
+{ config, lib, pkgs, inputs, keys, inventory, ... }:
 
 {
   imports =
@@ -77,7 +77,12 @@
   # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
 
   networking.networkmanager.enable = true;
-  networking.firewall.allowedUDPPorts = [ 5353 ];
+  networking.firewall.allowedTCPPorts = [ inventory.hosts.pc.ports.syncthingTransfer ];
+  networking.firewall.allowedUDPPorts = [
+    5353
+    inventory.hosts.pc.ports.syncthingDiscovery
+    inventory.hosts.pc.ports.syncthingTransfer
+  ];
   services.resolved.settings.Resolve.MulticastDNS = "yes";
   hardware.enableRedistributableFirmware = true;
   hardware.amdgpu.overdrive.enable = true;
@@ -208,6 +213,18 @@
     extraGroups = [ "networkmanager" "wheel" "video" "render" ];
     openssh.authorizedKeys.keys = keys.admins;
     hashedPasswordFile = config.age.secrets.password.path;
+  };
+
+  age.secrets.syncthing-cert.owner = "veeti";
+  age.secrets.syncthing-key.owner = "veeti";
+  age.secrets.syncthing-gui-password.owner = "veeti";
+  home-manager.users.veeti.services.syncthing = {
+    guiCredentials = {
+      username = "veeti";
+      passwordFile = config.age.secrets.syncthing-gui-password.path;
+    };
+    cert = config.age.secrets.syncthing-cert.path;
+    key = config.age.secrets.syncthing-key.path;
   };
 
   programs.steam.enable = true;

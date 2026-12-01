@@ -14,6 +14,14 @@ in {
     owner = "syncer";
     group = "syncer";
   };
+  age.secrets.syncthing-cert = {
+    owner = "syncer";
+    group = "syncer";
+  };
+  age.secrets.syncthing-key = {
+    owner = "syncer";
+    group = "syncer";
+  };
 
   users.groups.syncer.gid = syncerUid;
   users.users.syncer = {
@@ -36,11 +44,16 @@ in {
     openDefaultPorts = false;
     guiAddress = "127.0.0.1:${toString ports.syncthingGui}";
     guiPasswordFile = config.age.secrets.syncthing-gui-password.path;
+    cert = config.age.secrets.syncthing-cert.path;
+    key = config.age.secrets.syncthing-key.path;
     settings = {
       gui.user = "veetik";
       options = {
         relaysEnabled = false;
+        globalAnnounceEnabled = false;
         localAnnounceEnabled = true;
+        natEnabled = false;
+        crashReportingEnabled = false;
       };
       devices = {
         mba.id = "7LBSUHY-4L47ERW-JUGZNRB-LQUF73W-72YL3F6-GDOEGPR-BMXTXC4-NYGTZQ6";

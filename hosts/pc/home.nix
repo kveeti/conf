@@ -16,6 +16,11 @@ in
 
   qt.kde.settings.powerdevilrc.AC.SuspendSession.idleTime = 0;
 
+  services.syncthing.settings = {
+    devices.mba.id = "7LBSUHY-4L47ERW-JUGZNRB-LQUF73W-72YL3F6-GDOEGPR-BMXTXC4-NYGTZQ6";
+    folders.Synced.devices = [ "mba" ];
+  };
+
   programs.bash.enable = true;
 
   programs.tmux = {

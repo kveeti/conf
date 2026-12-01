@@ -112,6 +112,8 @@
       ports = {
         ssh = 22;
         initrdSsh = 2222;
+        syncthingDiscovery = 21027;
+        syncthingTransfer = 22000;
       };
     };
 

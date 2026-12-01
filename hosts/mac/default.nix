@@ -1,6 +1,7 @@
 { config, self, pkgs, nixpkgs, nixpkgs-unstable, agenix, nixvim, ... }:
 
 let
+  inventory = import ../../inventory.nix;
   hostname = "e";
   username = "veetik";
   homeDir = "/Users/${username}";
@@ -36,6 +37,14 @@ in
           owner = username;
           group = "staff";
         };
+        age.secrets.syncthing-cert = {
+          owner = username;
+          group = "staff";
+        };
+        age.secrets.syncthing-key = {
+          owner = username;
+          group = "staff";
+        };
 
         home-manager.useGlobalPkgs = true;
         home-manager.useUserPackages = true;
@@ -50,9 +59,23 @@ in
             stateVersion = "25.05";
           };
           programs.firefox.configPath = "Library/Application Support/org.nixos.firefox";
-          services.syncthing.guiCredentials = {
-            inherit username;
-            passwordFile = config.age.secrets.syncthing-gui-password.path;
+          services.syncthing = {
+            guiCredentials = {
+              inherit username;
+              passwordFile = config.age.secrets.syncthing-gui-password.path;
+            };
+            cert = config.age.secrets.syncthing-cert.path;
+            key = config.age.secrets.syncthing-key.path;
+            settings = {
+              devices.pc = {
+                id = "A5P2SJ2-SRWEGLF-UNRVNNL-7QYU55Y-NGVAUPY-ZXJ3KVI-CVDFJSP-VV4IEAA";
+                addresses = [
+                  "dynamic"
+                  "tcp://${inventory.hosts.pc.ipv4}:${toString inventory.hosts.pc.ports.syncthingTransfer}"
+                ];
+              };
+              folders.Synced.devices = [ "pc" ];
+            };
           };
         };
 
