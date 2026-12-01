@@ -13,17 +13,14 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    money = {
-      url = "github:kveeti/money/main";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    money.url = "github:kveeti/money/main";
 
     tasks = {
       url = "github:kveeti/tasks/main";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    food.url = "github:kveeti/food/cc61e77586c3f016ea61515ce6133f4d17f99b92";
+    food.url = "github:kveeti/food/master";
     rss.url = "github:kveeti/rss/4be481b1fea75dea3cb3901579fb0d5e48946b2d";
     weather.url = "github:kveeti/weather/6af9846820941a85aba04ea9a040308a2c23b358";
 
@@ -133,7 +130,7 @@
           specialArgs = {
             adminKeys = (import secrets-atx).keys.admins;
             inventory = atxInventory;
-            inherit food rss weather;
+            inherit rss weather;
             pkgs-unstable = import nixpkgs-unstable { system = "x86_64-linux"; };
           };
           modules = [
@@ -148,7 +145,7 @@
           hostName = "worker";
           specialArgs = {
             adminKeys = (import secrets-worker).keys.admins;
-            inherit money rss tasks weather;
+            inherit food money rss tasks weather;
           };
           modules = [
             disko.nixosModules.disko

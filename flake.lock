@@ -162,17 +162,17 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1778189271,
-        "narHash": "sha256-cF93OyAYKtXPS1rI2A6XImWDl52kq/VYmSDB3mdI7pA=",
+        "lastModified": 1795977866,
+        "narHash": "sha256-Jwiw/uNPlRQOd+VeSpuGHZAbSmVszkJbbaNLJDvpMjw=",
         "owner": "kveeti",
         "repo": "food",
-        "rev": "cc61e77586c3f016ea61515ce6133f4d17f99b92",
+        "rev": "22f3582e306bb83d1a92ca31a9a451be21f4d989",
         "type": "github"
       },
       "original": {
         "owner": "kveeti",
+        "ref": "master",
         "repo": "food",
-        "rev": "cc61e77586c3f016ea61515ce6133f4d17f99b92",
         "type": "github"
       }
     },
@@ -288,16 +288,14 @@
     },
     "money": {
       "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
+        "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1793308190,
-        "narHash": "sha256-zt8pyp+CMDfpv0xi8tV3aR9H1lRLppQZ2My4Fq6K+jA=",
+        "lastModified": 1795961057,
+        "narHash": "sha256-1NkAb0oZ8qGXQo3h5YRLXVaJfJK6f4yKlhMIEXbtFzs=",
         "owner": "kveeti",
         "repo": "money",
-        "rev": "717281050bb31f0e26005bf99b77de9a85e6bffc",
+        "rev": "cac14817c19a0162f83398ea086284d771124738",
         "type": "github"
       },
       "original": {
@@ -348,11 +346,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1773389992,
-        "narHash": "sha256-wvfdLLWJ2I9oEpDd9PfMA8osfIZicoQ5MT1jIwNs9Tk=",
+        "lastModified": 1787900134,
+        "narHash": "sha256-VYXO0XZlgj06dxJZRhrD3WoSsvq/c7+/Akyoa22pefw=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "c06b4ae3d6599a672a6210b7021d699c351eebda",
+        "rev": "83199d0d373dd3ac2b9a1996b1d0263f76ab7a4c",
         "type": "github"
       },
       "original": {
@@ -396,6 +394,22 @@
     },
     "nixpkgs_2": {
       "locked": {
+        "lastModified": 1795761588,
+        "narHash": "sha256-lyvlcjA/bJySrgwKiEoIYFNkDJM6aOck6/9gGRm9He4=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "78cc855faf4382e44b781c23bf9f456b924ef0e2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_3": {
+      "locked": {
         "lastModified": 1793183032,
         "narHash": "sha256-56mFMf8heLNfYhcgbrh4GpN5x+G9JOfTFXZC3n6w0qM=",
         "owner": "NixOS",
@@ -410,7 +424,7 @@
         "type": "github"
       }
     },
-    "nixpkgs_3": {
+    "nixpkgs_4": {
       "locked": {
         "lastModified": 1773389992,
         "narHash": "sha256-wvfdLLWJ2I9oEpDd9PfMA8osfIZicoQ5MT1jIwNs9Tk=",
@@ -426,7 +440,7 @@
         "type": "github"
       }
     },
-    "nixpkgs_4": {
+    "nixpkgs_5": {
       "locked": {
         "lastModified": 1772047000,
         "narHash": "sha256-7DaQVv4R97cii/Qdfy4tmDZMB2xxtyIvNGSwXBBhSmo=",
@@ -442,7 +456,7 @@
         "type": "github"
       }
     },
-    "nixpkgs_5": {
+    "nixpkgs_6": {
       "locked": {
         "lastModified": 1771848320,
         "narHash": "sha256-0MAd+0mun3K/Ns8JATeHT1sX28faLII5hVLq0L3BdZU=",
@@ -515,7 +529,7 @@
         "money": "money",
         "nix-darwin": "nix-darwin",
         "nix-homebrew": "nix-homebrew",
-        "nixpkgs": "nixpkgs_2",
+        "nixpkgs": "nixpkgs_3",
         "nixpkgs-darwin": "nixpkgs-darwin",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "nixvim": "nixvim",
@@ -542,7 +556,7 @@
     },
     "rss": {
       "inputs": {
-        "nixpkgs": "nixpkgs_3"
+        "nixpkgs": "nixpkgs_4"
       },
       "locked": {
         "lastModified": 1793042513,
@@ -583,14 +597,14 @@
     "secrets": {
       "inputs": {
         "agenix": "agenix_2",
-        "nixpkgs": "nixpkgs_4"
+        "nixpkgs": "nixpkgs_5"
       },
       "locked": {
-        "lastModified": 1794239788,
-        "narHash": "sha256-GR+cAc7JWLx+xDWkIB8YGOHlVqvwugTfDYH12Piet4E=",
+        "lastModified": 1795976220,
+        "narHash": "sha256-yr1KLXraoWVwf39FNDy420ak4NUIO+0eY4InTR8Zn78=",
         "ref": "refs/heads/master",
-        "rev": "f26fd8019f34ffd86fa6076a00fd7150a8eac2e3",
-        "revCount": 81,
+        "rev": "4f8b20f64711ec49d0f0e7b51a1bdde58fb07e85",
+        "revCount": 83,
         "type": "git",
         "url": "file:///home/veeti/code/secrets"
       },
@@ -668,7 +682,7 @@
     },
     "weather": {
       "inputs": {
-        "nixpkgs": "nixpkgs_5"
+        "nixpkgs": "nixpkgs_6"
       },
       "locked": {
         "lastModified": 1773432846,

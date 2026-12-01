@@ -12,6 +12,7 @@ in {
     ../../modules/features/secure-boot.nix
     ./bookmarks.nix
     ./disk.nix
+    ./food.nix
     ./hardware.nix
     ./keycloak.nix
     ./mail.nix
