@@ -302,6 +302,7 @@ in {
         proxyPass = "http://127.0.0.1:${toString config.homelab.ports.jellyfin}";
         proxyWebsockets = true;
         extraConfig = ''
+          proxy_buffering off;
           proxy_read_timeout 3600s;
           proxy_send_timeout 3600s;
         '';
