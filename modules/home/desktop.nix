@@ -53,6 +53,49 @@ in
         "extensions.formautofill.addresses.enabled" = false;
         "extensions.formautofill.creditCards.enabled" = false;
 
+        "browser.uiCustomization.state" = builtins.toJSON {
+          placements = {
+            widget-overflow-fixed-list = [];
+            unified-extensions-area = [
+              "sponsorblocker_ajay_app-browser-action"
+              "ublock0_raymondhill_net-browser-action"
+              "keepassxc-browser_keepassxc_org-browser-action"
+              "myallychou_gmail_com-browser-action"
+            ];
+            nav-bar = [
+              "sidebar-button"
+              "back-button"
+              "forward-button"
+              "stop-reload-button"
+              "customizableui-special-spring1"
+              "vertical-spacer"
+              "urlbar-container"
+              "customizableui-special-spring2"
+              "downloads-button"
+              "reset-pbm-toolbar-button"
+              "unified-extensions-button"
+              "smartwindow-group-tabs-button"
+              "ai-window-toggle"
+            ];
+            toolbar-menubar = [ "menubar-items" ];
+            TabsToolbar = [];
+            vertical-tabs = [ "tabbrowser-tabs" ];
+            PersonalToolbar = [ "import-button" "personal-bookmarks" ];
+          };
+          seen = [
+            "reset-pbm-toolbar-button"
+            "ai-window-toggle"
+            "developer-button"
+            "screenshot-button"
+            "ublock0_raymondhill_net-browser-action"
+            "keepassxc-browser_keepassxc_org-browser-action"
+            "myallychou_gmail_com-browser-action"
+            "sponsorblocker_ajay_app-browser-action"
+          ];
+          dirtyAreaCache = [ "nav-bar" "TabsToolbar" "vertical-tabs" "unified-extensions-area" "toolbar-menubar" "PersonalToolbar" ];
+          currentVersion = 28;
+          newElementCount = 4;
+        };
         "sidebar.verticalTabs" = true;
         "browser.toolbars.bookmarks.visibility" = "never";
         "browser.startup.homepage" = "chrome://browser/content/blanktab.html";
@@ -64,6 +107,32 @@ in
         "general.smoothScroll" = false;
         "browser.translations.enable" = false;
         "media.eme.enabled" = true;
+      };
+      search = {
+        force = true;
+        default = "google";
+        engines = {
+          youtube = {
+            name = "YouTube";
+            urls = [{ template = "https://www.youtube.com/results?search_query={searchTerms}"; }];
+            definedAliases = [ "@yt" ];
+          };
+          nix-options = {
+            name = "Nix Options";
+            urls = [{ template = "https://search.nixos.org/options?channel=unstable&query={searchTerms}"; }];
+            definedAliases = [ "@no" ];
+          };
+          nix-packages = {
+            name = "Nix Packages";
+            urls = [{ template = "https://search.nixos.org/packages?channel=unstable&query={searchTerms}"; }];
+            definedAliases = [ "@np" ];
+          };
+          home-manager = {
+            name = "Home Manager Options";
+            urls = [{ template = "https://home-manager-options.extranix.com/?query={searchTerms}"; }];
+            definedAliases = [ "@hm" ];
+          };
+        };
       };
     };
     policies.ExtensionSettings = lib.genAttrs [
