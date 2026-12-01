@@ -47,7 +47,7 @@ let
   archiveServices = lib.genAttrs repositoryNames (name: {
     description = "Archive the ${name} restic repository";
     path = [ pkgs.restic ];
-    unitConfig.ConditionPathIsMountPoint = cfg.archive.dataDir;
+    unitConfig.ConditionPathExists = "${cfg.archive.dataDir}/.archive-disk";
     serviceConfig = {
       Type = "oneshot";
       CacheDirectory = "restic-archive";
@@ -84,6 +84,38 @@ let
       OnCalendar = cfg.archive.schedule;
       Persistent = true;
       RandomizedDelaySec = cfg.archive.randomDelay;
+    };
+  });
+
+  archiveCheckServices = lib.genAttrs repositoryNames (name: {
+    description = "Check the ${name} archive restic repository";
+    path = [ pkgs.restic ];
+    unitConfig.ConditionPathExists = "${cfg.archive.dataDir}/.archive-disk";
+    serviceConfig = {
+      Type = "oneshot";
+      CacheDirectory = "restic-archive";
+      LoadCredential = [ "password:${cfg.repositories.${name}.passwordFile}" ];
+    };
+    environment.RESTIC_CACHE_DIR = "/var/cache/restic-archive";
+    script = ''
+      export RESTIC_PASSWORD_FILE="$CREDENTIALS_DIRECTORY/password"
+      target=${lib.escapeShellArg "${cfg.archive.dataDir}/${name}"}
+
+      if ! restic --repo "$target" cat config >/dev/null 2>&1; then
+        echo "archive repository is not initialized, skipping"
+        exit 0
+      fi
+
+      restic --repo "$target" check --read-data
+    '';
+  });
+
+  archiveCheckTimers = lib.genAttrs repositoryNames (_: {
+    wantedBy = [ "timers.target" ];
+    timerConfig = {
+      OnCalendar = "monthly";
+      Persistent = true;
+      RandomizedDelaySec = "6h";
     };
   });
 in {
@@ -205,11 +237,15 @@ in {
     systemd.services =
       lib.mapAttrs' (name: value: lib.nameValuePair "restic-${name}-prune" value) pruneServices
       // lib.optionalAttrs cfg.archive.enable
-        (lib.mapAttrs' (name: value: lib.nameValuePair "restic-${name}-archive" value) archiveServices);
+        (lib.mapAttrs' (name: value: lib.nameValuePair "restic-${name}-archive" value) archiveServices)
+      // lib.optionalAttrs cfg.archive.enable
+        (lib.mapAttrs' (name: value: lib.nameValuePair "restic-${name}-archive-check" value) archiveCheckServices);
 
     systemd.timers =
       lib.mapAttrs' (name: value: lib.nameValuePair "restic-${name}-prune" value) pruneTimers
       // lib.optionalAttrs cfg.archive.enable
-        (lib.mapAttrs' (name: value: lib.nameValuePair "restic-${name}-archive" value) archiveTimers);
+        (lib.mapAttrs' (name: value: lib.nameValuePair "restic-${name}-archive" value) archiveTimers)
+      // lib.optionalAttrs cfg.archive.enable
+        (lib.mapAttrs' (name: value: lib.nameValuePair "restic-${name}-archive-check" value) archiveCheckTimers);
   };
 }

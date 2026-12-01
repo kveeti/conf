@@ -48,6 +48,7 @@ in {
 
       homelab.resticServer = {
         enable = true;
+        archive.enable = true;
         listenAddress = "127.0.0.1:${toString host.ports.restServer}";
         repositories = lib.genAttrs repositories (repository: {
           passwordFile = "/run/secrets/restic-${repository}-password";
@@ -103,6 +104,12 @@ in {
             tag = "secrets";
             proto = "virtiofs";
             readOnly = true;
+          }
+          {
+            source = "/mnt/archive";
+            mountPoint = "/var/lib/restic-archive";
+            tag = "archive";
+            proto = "virtiofs";
           }
         ];
         volumes = [

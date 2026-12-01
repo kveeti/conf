@@ -10,7 +10,6 @@ in {
     ../../modules/profiles/server.nix
     ../../modules/features/port-registry.nix
     ../../modules/features/secure-boot.nix
-    ./archive-disk.nix
     ./bookmarks.nix
     ./disk.nix
     ./hardware.nix

@@ -67,12 +67,6 @@
           type = "zfs_fs";
           mountpoint = "/var";
         };
-
-        restic = {
-          type = "zfs_fs";
-          mountpoint = "/var/lib/restic";
-          options."com.sun:auto-snapshot" = "false";
-        };
       };
     };
   };

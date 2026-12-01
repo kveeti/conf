@@ -11,6 +11,7 @@ in {
     ../../modules/services/microvms.nix
     ../../modules/telemetry/logs.nix
     ../../modules/telemetry/metrics.nix
+    ./archive-disk.nix
     ./certificates.nix
     ./backup-vm.nix
     ./disk.nix

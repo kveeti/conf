@@ -1,6 +1,7 @@
 {
-  boot = {
-    initrd.luks.devices.cryptapool = {
+  boot.initrd = {
+    availableKernelModules = [ "usb_storage" ];
+    luks.devices.cryptarchive = {
       device = "/dev/disk/by-id/usb-WD_Elements_2621_575837324442345238464636-0:0";
       allowDiscards = true;
       crypttabExtraOpts = [
@@ -10,15 +11,19 @@
         "tries=3"
       ];
     };
-    zfs.extraPools = [ "apool" ];
   };
 
-  fileSystems."/var/lib/restic-archive" = {
-    device = "apool/restic";
-    fsType = "zfs";
+  fileSystems."/mnt/archive" = {
+    device = "/dev/mapper/cryptarchive";
+    fsType = "btrfs";
     options = [
       "nofail"
       "x-systemd.device-timeout=15s"
     ];
+  };
+
+  services.btrfs.autoScrub = {
+    enable = true;
+    fileSystems = [ "/mnt/archive" ];
   };
 }
