@@ -8,10 +8,10 @@ let
       set -euo pipefail
 
       IP_PROVIDERS=(
-        "https://ip.veetik.com"
         "https://ipv4.icanhazip.com"
-        "https://api.ipify.org"
+        "https://ip.veetik.com"
         "https://ifconfig.co/ip"
+        "https://api.ipify.org"
         "https://checkip.amazonaws.com"
         "https://ipecho.net/plain"
       )
