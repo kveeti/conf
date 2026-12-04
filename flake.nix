@@ -90,7 +90,7 @@
         router = mkHost {
           hostName = "router";
           specialArgs = {
-            adminKeys = (import secrets-router).keys.admins;
+            adminKeys = (import secrets-router).keys.sshAdmins;
             inventory = routerInventory;
             vlan111OutboundAllowedIP = (import secrets-router).vlan111OutboundAllowedIP;
             pkgs-unstable = import nixpkgs-unstable { system = "x86_64-linux"; };
@@ -117,7 +117,7 @@
         router-recovery = nixpkgs.lib.nixosSystem {
           system = "x86_64-linux";
           specialArgs = {
-            adminKeys = (import secrets-router).keys.admins;
+            adminKeys = (import secrets-router).keys.sshAdmins;
             inventory = routerInventory;
             routerSystem = router.config.system.build.toplevel;
             diskoPackage = disko.packages.x86_64-linux.disko;
@@ -128,7 +128,7 @@
         atx = mkHost {
           hostName = "atx";
           specialArgs = {
-            adminKeys = (import secrets-atx).keys.admins;
+            adminKeys = (import secrets-atx).keys.sshAdmins;
             inventory = atxInventory;
             inherit rss weather;
             pkgs-unstable = import nixpkgs-unstable { system = "x86_64-linux"; };
@@ -144,7 +144,7 @@
         worker = mkHost {
           hostName = "worker";
           specialArgs = {
-            adminKeys = (import secrets-worker).keys.admins;
+            adminKeys = (import secrets-worker).keys.sshAdmins;
             inherit food money rss tasks weather;
           };
           modules = [
@@ -188,7 +188,7 @@
         o11y = mkHost {
           hostName = "o11y";
           specialArgs = {
-            adminKeys = (import secrets-o11y).keys.admins;
+            adminKeys = (import secrets-o11y).keys.sshAdmins;
           };
           modules = [
             disko.nixosModules.disko

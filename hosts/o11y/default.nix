@@ -16,6 +16,8 @@ in {
     ./secure-boot.nix
   ];
 
+  age.identityPaths = [ "/etc/age/host-pq.key" ];
+
   age.secrets = {
     password = {};
     cloudflare-env-file = {};
@@ -42,7 +44,7 @@ in {
           enable = true;
           port = ports.initrdSsh;
           authorizedKeys = adminKeys;
-          hostKeys = [ "/etc/secrets/initrd/ssh_host_ed25519_key" ];
+          hostKeys = [ "/etc/secrets/initrd/ssh_host_mldsa44_ed25519_key" ];
         };
       };
     };

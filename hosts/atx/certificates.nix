@@ -8,6 +8,7 @@
     defaults = {
       email = "security@veetik.com";
       server = "https://acme-v02.api.letsencrypt.org/directory";
+      keyType = "ec384";
       dnsProvider = "cloudflare";
       dnsResolver = "1.1.1.1";
       environmentFile = config.age.secrets.cloudflare-env-file.path;

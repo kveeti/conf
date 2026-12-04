@@ -23,6 +23,8 @@ in {
     ./storage.nix
   ];
 
+  age.identityPaths = [ "/etc/age/host-pq.key" ];
+
   age.secrets = {
     password = {};
     telemetry-pass = {};
@@ -56,7 +58,7 @@ in {
           enable = true;
           port = ports.initrdSsh;
           authorizedKeys = adminKeys;
-          hostKeys = [ "/etc/secrets/initrd/ssh_host_ed25519_key" ];
+          hostKeys = [ "/etc/secrets/initrd/ssh_host_mldsa44_ed25519_key" ];
         };
       };
     };

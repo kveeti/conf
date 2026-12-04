@@ -26,6 +26,8 @@ in {
     ./wireguard.nix
   ];
 
+  age.identityPaths = [ "/etc/age/host-pq.key" ];
+
   age.secrets.password = {};
   users.groups.cert-readers.gid = 6500;
 

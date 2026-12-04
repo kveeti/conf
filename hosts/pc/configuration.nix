@@ -59,8 +59,8 @@
       ssh = {
         enable = true;
         port = 2222;
-        authorizedKeys = keys.admins;
-        hostKeys = [ "/etc/secrets/initrd/ssh_host_ed25519_key" ];
+        authorizedKeys = keys.sshAdmins;
+        hostKeys = [ "/etc/secrets/initrd/ssh_host_mldsa44_ed25519_key" ];
       };
     };
   };
@@ -211,9 +211,11 @@
     isNormalUser = true;
     description = "veeti";
     extraGroups = [ "networkmanager" "wheel" "video" "render" ];
-    openssh.authorizedKeys.keys = keys.admins;
+    openssh.authorizedKeys.keys = keys.sshAdmins;
     hashedPasswordFile = config.age.secrets.password.path;
   };
+
+  age.identityPaths = [ "/etc/age/host-pq.key" ];
 
   age.secrets.syncthing-cert.owner = "veeti";
   age.secrets.syncthing-key.owner = "veeti";
@@ -285,7 +287,7 @@
       ChallengeResponseAuthentication = false;
       X11Forwarding = false;
     };
-    hostKeys = [{ type = "ed25519"; path = "/etc/ssh/ssh_host_ed25519_key"; }];
+    hostKeys = [{ type = "mldsa44-ed25519"; path = "/etc/ssh/ssh_host_mldsa44_ed25519_key"; }];
   };
 
   # networking.firewall.allowedTCPPorts = [ ... ];

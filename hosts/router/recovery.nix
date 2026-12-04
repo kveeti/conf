@@ -7,6 +7,7 @@ let
       diskoPackage
       pkgs.coreutils
       pkgs.ethtool
+      pkgs.gnugrep
       pkgs.iproute2
       pkgs.nixos-install-tools
       pkgs.openssh
@@ -14,15 +15,11 @@ let
     ];
     text = ''
       export NIX_CONFIG='substituters ='
-      key="''${1:-/root/router-ssh-host-key}"
+      age_key="''${1:-/root/router-age-key}"
 
-      if [[ ! -f "$key" ]]; then
-        echo "Router SSH host key not found at $key" >&2
-        echo "Copy the old router's /etc/ssh/ssh_host_ed25519_key here first." >&2
-        exit 1
-      fi
-      if ! ssh-keygen -y -f "$key" >/dev/null; then
-        echo "Not a valid SSH private key: $key" >&2
+      if ! grep -q '^AGE-SECRET-KEY-PQ-' "$age_key"; then
+        echo "Router post-quantum age key not found at $age_key" >&2
+        echo "Copy the old router's /etc/age/host-pq.key here first." >&2
         exit 1
       fi
 
@@ -113,7 +110,8 @@ let
         --argstr device "$disk" \
         /etc/router-recovery/disk.nix
 
-      install -Dm600 "$key" /mnt/etc/ssh/ssh_host_ed25519_key
+      install -d -m700 /mnt/etc/age
+      install -m400 "$age_key" /mnt/etc/age/host-pq.key
       cat > /mnt/etc/router-interfaces <<EOF
       wan $wan_mac
       lan $lan_mac
@@ -190,7 +188,7 @@ in {
     issue.text = ''
       Router recovery ISO
 
-      Copy the router SSH host key to /root/router-ssh-host-key, then run:
+      Copy the router's /etc/age/host-pq.key to /root/router-age-key, then run:
 
         install-router
     '';

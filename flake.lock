@@ -162,11 +162,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1795977866,
-        "narHash": "sha256-Jwiw/uNPlRQOd+VeSpuGHZAbSmVszkJbbaNLJDvpMjw=",
+        "lastModified": 1796392415,
+        "narHash": "sha256-Is4DtPhsJZOErXOthaLXklOAbjCMVURNj7vtc9VhaoA=",
         "owner": "kveeti",
         "repo": "food",
-        "rev": "22f3582e306bb83d1a92ca31a9a451be21f4d989",
+        "rev": "b57888eed152ca9670fbef7ed22ce5bd5cbc1db3",
         "type": "github"
       },
       "original": {
@@ -600,11 +600,11 @@
         "nixpkgs": "nixpkgs_5"
       },
       "locked": {
-        "lastModified": 1795976220,
-        "narHash": "sha256-yr1KLXraoWVwf39FNDy420ak4NUIO+0eY4InTR8Zn78=",
+        "lastModified": 1796363878,
+        "narHash": "sha256-i3B7WQLcYLapME+1xVH+TkVDiXosiBukF1Ef1r3m4r8=",
         "ref": "refs/heads/master",
-        "rev": "4f8b20f64711ec49d0f0e7b51a1bdde58fb07e85",
-        "revCount": 83,
+        "rev": "f521b0280f3e196676ea62b269d80585c9feb3cc",
+        "revCount": 87,
         "type": "git",
         "url": "file:///home/veeti/code/secrets"
       },

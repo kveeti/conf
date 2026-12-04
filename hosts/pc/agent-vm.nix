@@ -179,8 +179,8 @@ in {
             enable = true;
             openFirewall = false;
             hostKeys = [{
-              type = "ed25519";
-              path = "/var/lib/ssh-host/ssh_host_ed25519_key";
+              type = "mldsa44-ed25519";
+              path = "/var/lib/ssh-host/ssh_host_mldsa44_ed25519_key";
             }];
             settings = {
               AllowUsers = [ "veeti" ];
@@ -216,7 +216,7 @@ in {
             home = "/home/veeti";
             createHome = false;
             shell = pkgs.bashInteractive;
-            openssh.authorizedKeys.keys = keys.admins;
+            openssh.authorizedKeys.keys = keys.sshAdmins;
           };
 
           environment.systemPackages = with pkgs; [

@@ -32,7 +32,7 @@ in
           home = homeDir;
         };
 
-        age.identityPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
+        age.identityPaths = [ "/etc/age/host-pq.key" ];
         age.secrets.syncthing-gui-password = {
           owner = username;
           group = "staff";

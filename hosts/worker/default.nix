@@ -29,6 +29,8 @@ in {
     ./weather.nix
   ];
 
+  age.identityPaths = [ "/etc/age/host-pq.key" ];
+
   homelab.admin = {
     authorizedKeys = adminKeys;
     passwordFile = config.age.secrets.password.path;
@@ -54,7 +56,7 @@ in {
           enable = true;
           port = ports.initrdSsh;
           authorizedKeys = adminKeys;
-          hostKeys = [ "/etc/secrets/initrd/ssh_host_ed25519_key" ];
+          hostKeys = [ "/etc/secrets/initrd/ssh_host_mldsa44_ed25519_key" ];
         };
       };
     };
