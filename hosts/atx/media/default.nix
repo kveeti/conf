@@ -178,10 +178,13 @@ in {
           ];
           routes = [
             { Gateway = network.router4; }
-            {
-              Destination = "192.168.0.0/16";
-              Gateway = network.router4;
-            }
+          ] ++ map (destination: {
+            Destination = destination;
+            Gateway = network.router4;
+          }) [
+            "10.0.0.0/8"
+            "172.16.0.0/12"
+            "192.168.0.0/16"
           ];
           networkConfig.DHCP = "no";
         };
