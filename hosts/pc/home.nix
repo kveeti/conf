@@ -61,6 +61,8 @@ in
 
   services.easyeffects.enable = true;
 
+  xdg.configFile."mimeapps.list".force = true;
+
   xdg.configFile."autostart/ssh-add.desktop".text = ''
     [Desktop Entry]
     Type=Application
