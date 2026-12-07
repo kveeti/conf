@@ -172,6 +172,11 @@ in {
           iifname "${sixRd}" ct state { new, untracked } counter drop
 
           iifname "${networks.servers.interface}" oifname "${networks.servers.interface}" accept
+          iifname "${networks.untrusted.interface}" \
+            oifname "${networks.servers.interface}" \
+            ip daddr ${hosts.printer.ipv4} tcp dport ${toString hosts.printer.ports.ipp} \
+            accept comment "guest AirPrint -> printer"
+
           iifname "${iotInterface}" \
             oifname "${networks.servers.interface}" \
             ip saddr ${hosts.home-assistant.ipv4} ip daddr ${hosts.backup-vm.ipv4} \

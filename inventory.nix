@@ -104,6 +104,16 @@
       };
     };
 
+    printer = {
+      hostname = "printer";
+      network = "servers";
+      ipv4 = "192.168.40.14";
+      ports = {
+        ssh = 22;
+        ipp = 631;
+      };
+    };
+
     pc = {
       hostname = "pc";
       mac = "30:56:0f:73:86:bb";

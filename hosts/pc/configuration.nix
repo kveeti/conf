@@ -202,6 +202,17 @@
 
   services.printing.enable = true;
 
+  hardware.printers = {
+    ensureDefaultPrinter = "HP_LaserJet_M110w";
+    ensurePrinters = [{
+      name = "HP_LaserJet_M110w";
+      description = "HP LaserJet M110w";
+      deviceUri = "ipp://${inventory.hosts.printer.ipv4}:${toString inventory.hosts.printer.ports.ipp}/printers/HP_LaserJet_M110w";
+      model = "everywhere";
+      ppdOptions.PageSize = "A4";
+    }];
+  };
+
   # services.xserver.libinput.enable = true;
 
   programs.zsh.enable = true;

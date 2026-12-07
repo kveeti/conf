@@ -156,7 +156,7 @@ in {
     reflector = true;
     allowInterfaces = mdnsInterfaces;
     extraConfig = ''
-      reflect-filters=_airplay._tcp.local,_raop._tcp.local
+      reflect-filters=_airplay._tcp.local,_raop._tcp.local,_ipp._tcp.local,_ipps._tcp.local,_printer._tcp.local
     '';
     ipv4 = true;
     ipv6 = false;

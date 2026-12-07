@@ -20,6 +20,7 @@ in {
     ./media/default.nix
     ./minecraft/default.nix
     ./network.nix
+    ./printer-vm.nix
     ./storage.nix
   ];
 
