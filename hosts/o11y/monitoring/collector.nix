@@ -8,36 +8,13 @@ in {
     package = pkgs.opentelemetry-collector-contrib;
     validateConfigFile = true;
     settings = {
-      receivers.otlp.protocols.grpc = {
-        endpoint = "127.0.0.1:${toString ports.otelCollector}";
-        include_metadata = true;
-      };
+      receivers.otlp.protocols.http.endpoint = "127.0.0.1:${toString ports.otelCollector}";
 
       processors = {
         memory_limiter = {
           check_interval = "1s";
           limit_percentage = 75;
           spike_limit_percentage = 15;
-        };
-
-        "resource/client" = {
-          attributes = [
-            {
-              key = "service.name";
-              action = "upsert";
-              from_context = "metadata.x-telemetry-client";
-            }
-            {
-              key = "telemetry.client";
-              action = "upsert";
-              from_context = "metadata.x-telemetry-client";
-            }
-          ];
-        };
-
-        "filter/client" = {
-          error_mode = "ignore";
-          traces.span = [ ''resource.attributes["telemetry.client"] == nil'' ];
         };
 
         tail_sampling = {
@@ -98,7 +75,7 @@ in {
       service = {
         pipelines.traces = {
           receivers = [ "otlp" ];
-          processors = [ "memory_limiter" "resource/client" "filter/client" "tail_sampling" "batch" ];
+          processors = [ "memory_limiter" "tail_sampling" "batch" ];
           exporters = [ "otlp_grpc/victoriatraces" ];
         };
         telemetry.metrics = {

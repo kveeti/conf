@@ -8,11 +8,11 @@ in {
     ../../../modules/features/nginx-metrics.nix
     ../../../modules/telemetry/logs.nix
     ../../../modules/telemetry/metrics.nix
+    ./collector.nix
     ./ingest.nix
     ./probes.nix
     ./query.nix
     ./storage.nix
-    ./tracing.nix
   ];
 
   homelab.logs = {

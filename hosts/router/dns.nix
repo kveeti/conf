@@ -113,6 +113,7 @@ in {
           ''"o11y.internal.veetik.com. IN A ${hosts.o11y.ipv4}"''
           ''"logs.internal.veetik.com. IN A ${hosts.o11y.ipv4}"''
           ''"metrics.internal.veetik.com. IN A ${hosts.o11y.ipv4}"''
+          ''"sensors-metrics.internal.veetik.com. IN A ${hosts.o11y.ipv4}"''
           ''"traces.internal.veetik.com. IN A ${hosts.o11y.ipv4}"''
           ''"media.lan. IN A ${hosts.media.ipv4}"''
           ''"jellyfin.media.lan. IN A ${hosts.jellyfin.ipv4}"''

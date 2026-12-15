@@ -622,11 +622,11 @@
         "nixpkgs": "nixpkgs_5"
       },
       "locked": {
-        "lastModified": 1797231018,
-        "narHash": "sha256-uugvRiOIe13HfXySoWcNgUXpyEJckMcPLMqVivqvpsM=",
+        "lastModified": 1797293399,
+        "narHash": "sha256-844hld5cxwH0JopjU4HucPGyf4ulQeB14oK3J2wn5XI=",
         "ref": "refs/heads/master",
-        "rev": "f6b1eecb94f7c2257168e9f46fe923f4524f6b6d",
-        "revCount": 88,
+        "rev": "d94f8c2474b3b265f9e7d805de7d90d48391216a",
+        "revCount": 89,
         "type": "git",
         "url": "file:///home/veeti/code/secrets"
       },

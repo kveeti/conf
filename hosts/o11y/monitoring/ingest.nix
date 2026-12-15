@@ -2,10 +2,18 @@
 
 let
   htpasswdFile = "/var/lib/nginx/telemetry.htpasswd";
-  traceHtpasswdFile = pkgs.writeText "otel-traces.htpasswd" ''
-    food:$2y$12$qNF47IlE0zgk/St601xSe.PFXZE6LI4EyslpBEnaGVIkyS32bS2V.
-  '';
   ports = config.homelab.ports;
+
+  pushTo = proxyPass: {
+    inherit proxyPass;
+    basicAuthFile = htpasswdFile;
+    extraConfig = ''
+      limit_except POST { deny all; }
+      client_max_body_size 16m;
+      proxy_request_buffering off;
+      proxy_set_header Authorization "";
+    '';
+  };
 in {
   imports = [ ../tls.nix ];
 
@@ -26,57 +34,32 @@ in {
     "o11y-metrics" = mkNginxInternal {
       serverName = "metrics.internal.veetik.com";
       locations = {
-        "= /api/v1/write" = {
-          proxyPass = "http://127.0.0.1:${toString ports.victoriametrics}";
-          basicAuthFile = htpasswdFile;
-          extraConfig = ''
-            limit_except POST { deny all; }
-            client_max_body_size 16m;
-            proxy_request_buffering off;
-            proxy_set_header Authorization "";
-          '';
-        };
-        "= /sensors/api/v1/write" = {
-          proxyPass = "http://127.0.0.1:${toString ports.victoriametricsSensors}/api/v1/write";
-          basicAuthFile = htpasswdFile;
-          extraConfig = ''
-            limit_except POST { deny all; }
-            client_max_body_size 16m;
-            proxy_request_buffering off;
-            proxy_set_header Authorization "";
-          '';
-        };
+        "= /api/v1/write" = pushTo "http://127.0.0.1:${toString ports.victoriametrics}";
+        "= /v1/metrics" = pushTo "http://127.0.0.1:${toString ports.victoriametrics}/opentelemetry/v1/metrics";
+        "/".return = "404";
+      };
+    };
+
+    "o11y-sensors-metrics" = mkNginxInternal {
+      serverName = "sensors-metrics.internal.veetik.com";
+      locations = {
+        "= /api/v1/write" = pushTo "http://127.0.0.1:${toString ports.victoriametricsSensors}";
         "/".return = "404";
       };
     };
 
     "o11y-traces" = mkNginxInternal {
       serverName = "traces.internal.veetik.com";
-      locations."/" = {
-        basicAuthFile = traceHtpasswdFile;
-        extraConfig = ''
-          grpc_set_header Authorization "";
-          grpc_set_header X-Telemetry-Client $remote_user;
-          grpc_read_timeout 60s;
-          grpc_send_timeout 60s;
-          grpc_pass grpc://127.0.0.1:${toString ports.otelCollector};
-        '';
+      locations = {
+        "= /v1/traces" = pushTo "http://127.0.0.1:${toString ports.otelCollector}";
+        "/".return = "404";
       };
     };
 
     "o11y-logs" = mkNginxInternal {
       serverName = "logs.internal.veetik.com";
       locations = {
-        "= /insert/elasticsearch/_bulk" = {
-          proxyPass = "http://127.0.0.1:${toString ports.victorialogs}";
-          basicAuthFile = htpasswdFile;
-          extraConfig = ''
-            limit_except POST { deny all; }
-            client_max_body_size 16m;
-            proxy_request_buffering off;
-            proxy_set_header Authorization "";
-          '';
-        };
+        "= /insert/elasticsearch/_bulk" = pushTo "http://127.0.0.1:${toString ports.victorialogs}";
         "/".return = "404";
       };
     };

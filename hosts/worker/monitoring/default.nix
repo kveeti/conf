@@ -9,6 +9,7 @@ in {
     ../../../modules/telemetry/logs.nix
     ../../../modules/telemetry/metrics.nix
     ./grafana.nix
+    ./otel.nix
   ];
 
   homelab.logs = {

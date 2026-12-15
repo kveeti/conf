@@ -163,6 +163,9 @@
         syncthingDiscovery = 21027;
         syncthingTransfer = 22000;
         mongo = 27017;
+        otelGrpc = 4317;
+        otelHttp = 4318;
+        otelCollectorMetrics = 8888;
       };
     };
 

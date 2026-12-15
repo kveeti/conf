@@ -14,6 +14,7 @@ in {
       DATABASE_URL = "postgresql://food@localhost/food?host=/run/postgresql";
       OIDC_ISSUER = "https://auth.veetik.com/realms/main";
       OIDC_CLIENT_ID = "food";
+      OTEL_EXPORTER_OTLP_ENDPOINT = "http://127.0.0.1:${toString ports.otelGrpc}";
     };
 
     nginx = {

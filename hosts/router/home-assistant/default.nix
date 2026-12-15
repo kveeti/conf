@@ -143,7 +143,7 @@ in {
       };
 
       services.vmagent.extraArgs = [
-        "-remoteWrite.url=https://metrics.internal.veetik.com/sensors/api/v1/write"
+        "-remoteWrite.url=https://sensors-metrics.internal.veetik.com/api/v1/write"
         "-remoteWrite.basicAuth.username=telemetry"
         "-remoteWrite.basicAuth.passwordFile=\${CREDENTIALS_DIRECTORY}/remote_write_basic_auth_password"
         "-remoteWrite.urlRelabelConfig=${pkgs.writeText "empty-vmagent-relabel.yaml" "[]"}"
