@@ -47,6 +47,12 @@ let
       ports = [ workerPorts.streamWebrtc ];
     }
     {
+      name = "pt-webtransport";
+      destination = hosts.worker.ipv4;
+      protocol = "udp";
+      ports = [ workerPorts.ptWebtransport ];
+    }
+    {
       name = "minecraft";
       destination = hosts.minecraft.ipv4;
       protocol = "tcp";

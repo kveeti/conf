@@ -21,6 +21,7 @@ in {
     ./money.nix
     ./modi.nix
     ./papra.nix
+    ./pt.nix
     ./radicale.nix
     ./tls.nix
     ./rss.nix

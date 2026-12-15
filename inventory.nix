@@ -158,6 +158,8 @@
         papra = 20008;
         webdav = 20009;
         food = 20010;
+        pt = 20011;
+        ptWebtransport = 4433;
         syncthingDiscovery = 21027;
         syncthingTransfer = 22000;
         mongo = 27017;

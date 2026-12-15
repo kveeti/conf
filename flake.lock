@@ -518,6 +518,27 @@
         "type": "github"
       }
     },
+    "pt": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797234014,
+        "narHash": "sha256-rfX8KQUliZ8dYY2MIT+RYB4I7HDncA7D2JJ5Dksk9NM=",
+        "owner": "kveeti",
+        "repo": "pt",
+        "rev": "611f54bccdcc9ee9a6af60045beae58de16117a9",
+        "type": "github"
+      },
+      "original": {
+        "owner": "kveeti",
+        "repo": "pt",
+        "rev": "611f54bccdcc9ee9a6af60045beae58de16117a9",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "agenix": "agenix",
@@ -533,6 +554,7 @@
         "nixpkgs-darwin": "nixpkgs-darwin",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "nixvim": "nixvim",
+        "pt": "pt",
         "rss": "rss",
         "secrets": "secrets",
         "secrets-atx": [
@@ -600,11 +622,11 @@
         "nixpkgs": "nixpkgs_5"
       },
       "locked": {
-        "lastModified": 1796363878,
-        "narHash": "sha256-i3B7WQLcYLapME+1xVH+TkVDiXosiBukF1Ef1r3m4r8=",
+        "lastModified": 1797231018,
+        "narHash": "sha256-uugvRiOIe13HfXySoWcNgUXpyEJckMcPLMqVivqvpsM=",
         "ref": "refs/heads/master",
-        "rev": "f521b0280f3e196676ea62b269d80585c9feb3cc",
-        "revCount": 87,
+        "rev": "f6b1eecb94f7c2257168e9f46fe923f4524f6b6d",
+        "revCount": 88,
         "type": "git",
         "url": "file:///home/veeti/code/secrets"
       },
