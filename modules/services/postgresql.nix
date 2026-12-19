@@ -24,23 +24,29 @@ in {
             description = "Systemd services which need this database.";
           };
 
-          backup = {
-            passwordFile = lib.mkOption {
-              type = lib.types.str;
-              description = "Password file for both REST access and repository encryption.";
-            };
+          backup = lib.mkOption {
+            default = null;
+            description = "Optional restic backup configuration for this database.";
+            type = lib.types.nullOr (lib.types.submodule {
+              options = {
+                passwordFile = lib.mkOption {
+                  type = lib.types.str;
+                  description = "Password file for both REST access and repository encryption.";
+                };
 
-            repository = lib.mkOption {
-              type = lib.types.str;
-              default = name;
-              description = "Repository name on the REST server.";
-            };
+                repository = lib.mkOption {
+                  type = lib.types.str;
+                  default = name;
+                  description = "Repository name on the REST server.";
+                };
 
-            tag = lib.mkOption {
-              type = lib.types.nullOr lib.types.str;
-              default = null;
-              description = "Optional snapshot tag for a shared repository.";
-            };
+                tag = lib.mkOption {
+                  type = lib.types.nullOr lib.types.str;
+                  default = null;
+                  description = "Optional snapshot tag for a shared repository.";
+                };
+              };
+            });
           };
         };
       }));
@@ -116,7 +122,7 @@ in {
           ${lib.optionalString (database.services != []) "systemctl start ${units}"}
         '';
       }
-    ) cfg.databases;
+    ) (lib.filterAttrs (_: database: database.backup != null) cfg.databases);
 
     systemd.services = lib.mkMerge (lib.mapAttrsToList (_: database:
       lib.genAttrs database.services (_: {
