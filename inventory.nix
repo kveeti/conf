@@ -159,6 +159,7 @@
         webdav = 20009;
         food = 20010;
         pt = 20011;
+        mov = 20012;
         ptWebtransport = 4433;
         syncthingDiscovery = 21027;
         syncthingTransfer = 22000;

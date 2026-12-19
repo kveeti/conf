@@ -14,6 +14,7 @@
     };
 
     money.url = "github:kveeti/money/main";
+    mov.url = "github:kveeti/mov";
 
     tasks = {
       url = "github:kveeti/tasks/main";
@@ -64,7 +65,7 @@
     secrets-router.follows = "secrets";
   };
 
-  outputs = { self, nixpkgs, nixpkgs-darwin, nixpkgs-unstable, nix-darwin, nix-homebrew, agenix, nixvim, disko, lanzaboote, money, food, rss, tasks, weather, pt, microvm, home-manager, secrets, secrets-atx, secrets-worker, secrets-o11y, secrets-router, secrets-pc }:
+  outputs = { self, nixpkgs, nixpkgs-darwin, nixpkgs-unstable, nix-darwin, nix-homebrew, agenix, nixvim, disko, lanzaboote, money, mov, food, rss, tasks, weather, pt, microvm, home-manager, secrets, secrets-atx, secrets-worker, secrets-o11y, secrets-router, secrets-pc }:
     let
       inventory = import ./inventory.nix;
       routerInventory = import ./hosts/router/inventory.nix { inherit inventory; lib = nixpkgs.lib; };
@@ -149,7 +150,7 @@
           hostName = "worker";
           specialArgs = {
             adminKeys = (import secrets-worker).keys.sshAdmins;
-            inherit food money pt rss tasks weather;
+            inherit food money mov pt rss tasks weather;
           };
           modules = [
             disko.nixosModules.disko

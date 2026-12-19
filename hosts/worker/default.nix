@@ -20,6 +20,7 @@ in {
     ./monitoring
     ./money.nix
     ./modi.nix
+    ./mov.nix
     ./papra.nix
     ./pt.nix
     ./radicale.nix

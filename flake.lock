@@ -120,6 +120,28 @@
         "type": "github"
       }
     },
+    "fenix": {
+      "inputs": {
+        "nixpkgs": [
+          "mov",
+          "nixpkgs"
+        ],
+        "rust-analyzer-src": "rust-analyzer-src"
+      },
+      "locked": {
+        "lastModified": 1791817077,
+        "narHash": "sha256-2Dwa/OfGTHPBzYPag037cz/sMx9kzggHlOTG1Nx+uTo=",
+        "owner": "nix-community",
+        "repo": "fenix",
+        "rev": "57e9e761d4f3f792dde5f11f2f883176c54e2118",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "fenix",
+        "type": "github"
+      }
+    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -305,6 +327,25 @@
         "type": "github"
       }
     },
+    "mov": {
+      "inputs": {
+        "fenix": "fenix",
+        "nixpkgs": "nixpkgs_3"
+      },
+      "locked": {
+        "lastModified": 1797728638,
+        "narHash": "sha256-El2PL5b4ryoxxh7oTae+A+vmaEQuJqKUWR7eQU/qiwY=",
+        "owner": "kveeti",
+        "repo": "mov",
+        "rev": "c3abcc9ed8b26cd1b155021a1efcf8e4792dcf63",
+        "type": "github"
+      },
+      "original": {
+        "owner": "kveeti",
+        "repo": "mov",
+        "type": "github"
+      }
+    },
     "nix-darwin": {
       "inputs": {
         "nixpkgs": [
@@ -410,6 +451,22 @@
     },
     "nixpkgs_3": {
       "locked": {
+        "lastModified": 1791734076,
+        "narHash": "sha256-i5qk1kLiit98rRbh1AXmWBNT9QXC/y4l5Wk/u5EdpDQ=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "7fd4004d0511991fff3a0524856a9be09e28c5f0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_4": {
+      "locked": {
         "lastModified": 1796497007,
         "narHash": "sha256-OLXAYm7X3o5DT6GcQrD/RzZ5EzR1gPrAja/KVTvVoYI=",
         "owner": "NixOS",
@@ -424,7 +481,7 @@
         "type": "github"
       }
     },
-    "nixpkgs_4": {
+    "nixpkgs_5": {
       "locked": {
         "lastModified": 1773389992,
         "narHash": "sha256-wvfdLLWJ2I9oEpDd9PfMA8osfIZicoQ5MT1jIwNs9Tk=",
@@ -440,7 +497,7 @@
         "type": "github"
       }
     },
-    "nixpkgs_5": {
+    "nixpkgs_6": {
       "locked": {
         "lastModified": 1772047000,
         "narHash": "sha256-7DaQVv4R97cii/Qdfy4tmDZMB2xxtyIvNGSwXBBhSmo=",
@@ -456,7 +513,7 @@
         "type": "github"
       }
     },
-    "nixpkgs_6": {
+    "nixpkgs_7": {
       "locked": {
         "lastModified": 1771848320,
         "narHash": "sha256-0MAd+0mun3K/Ns8JATeHT1sX28faLII5hVLq0L3BdZU=",
@@ -548,9 +605,10 @@
         "lanzaboote": "lanzaboote",
         "microvm": "microvm",
         "money": "money",
+        "mov": "mov",
         "nix-darwin": "nix-darwin",
         "nix-homebrew": "nix-homebrew",
-        "nixpkgs": "nixpkgs_3",
+        "nixpkgs": "nixpkgs_4",
         "nixpkgs-darwin": "nixpkgs-darwin",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "nixvim": "nixvim",
@@ -578,7 +636,7 @@
     },
     "rss": {
       "inputs": {
-        "nixpkgs": "nixpkgs_4"
+        "nixpkgs": "nixpkgs_5"
       },
       "locked": {
         "lastModified": 1793042513,
@@ -592,6 +650,23 @@
         "owner": "kveeti",
         "repo": "rss",
         "rev": "4be481b1fea75dea3cb3901579fb0d5e48946b2d",
+        "type": "github"
+      }
+    },
+    "rust-analyzer-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1791738546,
+        "narHash": "sha256-7lgPw///uSc9ujQIA9xiyZBQPjhVsUihZiI5ZmpXGCI=",
+        "owner": "rust-lang",
+        "repo": "rust-analyzer",
+        "rev": "2ad81e72b7e978cb800dffe1bcce5c9f98032acf",
+        "type": "github"
+      },
+      "original": {
+        "owner": "rust-lang",
+        "ref": "nightly",
+        "repo": "rust-analyzer",
         "type": "github"
       }
     },
@@ -619,14 +694,14 @@
     "secrets": {
       "inputs": {
         "agenix": "agenix_2",
-        "nixpkgs": "nixpkgs_5"
+        "nixpkgs": "nixpkgs_6"
       },
       "locked": {
-        "lastModified": 1797293399,
-        "narHash": "sha256-844hld5cxwH0JopjU4HucPGyf4ulQeB14oK3J2wn5XI=",
+        "lastModified": 1797722246,
+        "narHash": "sha256-5Izkusj17vQ4SJ4w+VP6EG7WkwsocBGlscKe5L4btOI=",
         "ref": "refs/heads/master",
-        "rev": "d94f8c2474b3b265f9e7d805de7d90d48391216a",
-        "revCount": 89,
+        "rev": "4401e895ee837ace3bf1ee612fc8615971baa965",
+        "revCount": 90,
         "type": "git",
         "url": "file:///home/veeti/code/secrets"
       },
@@ -704,7 +779,7 @@
     },
     "weather": {
       "inputs": {
-        "nixpkgs": "nixpkgs_6"
+        "nixpkgs": "nixpkgs_7"
       },
       "locked": {
         "lastModified": 1773432846,

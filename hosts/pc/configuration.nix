@@ -15,6 +15,7 @@
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   nix.settings.trusted-users = [ "@wheel" ];
+  nix.extraOptions = "!include ${config.age.secrets.nix-access-tokens.path}";
 
   nixpkgs.overlays = [
     (_: prev: {
@@ -228,6 +229,10 @@
 
   age.identityPaths = [ "/etc/age/host-pq.key" ];
 
+  age.secrets.nix-access-tokens = {
+    owner = "veeti";
+    mode = "0400";
+  };
   age.secrets.syncthing-cert.owner = "veeti";
   age.secrets.syncthing-key.owner = "veeti";
   age.secrets.syncthing-gui-password.owner = "veeti";
