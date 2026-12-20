@@ -23,7 +23,7 @@
 
     food.url = "github:kveeti/food/master";
     pt = {
-      url = "github:kveeti/pt/48dc11974bbd65a05ff2d4496c82cd991daa896c";
+      url = "github:kveeti/pt/dc490c0369cdd8e70ebcf527e48a45b4f4a45339";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     rss.url = "github:kveeti/rss/4be481b1fea75dea3cb3901579fb0d5e48946b2d";
