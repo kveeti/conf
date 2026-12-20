@@ -7,8 +7,10 @@
     allowedTCPPorts = [ ];
     allowedUDPPorts = [ ];
     extraInputRules = ''
-      ip saddr ${inventory.networks.trusted.cidr4} tcp dport 8000-8999 accept
-      ip6 saddr ${inventory.networks.trusted.cidr6} tcp dport 8000-8999 accept
+      ip saddr { ${inventory.networks.trusted.cidr4}, ${inventory.networks.wireguard.cidr4} } tcp dport 23000-23999 accept
+      iifname "enp9s0" meta nfproto ipv6 tcp dport 23000-23999 accept
+      ip saddr { ${inventory.networks.trusted.cidr4}, ${inventory.networks.wireguard.cidr4} } udp dport 23000-23999 accept
+      iifname "enp9s0" meta nfproto ipv6 udp dport 23000-23999 accept
     '';
   };
   networking.nftables.enable = true;
