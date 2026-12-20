@@ -8,13 +8,12 @@ if [[ $# -eq 1 && ( "$1" == "e" || "$1" == "mac" ) ]]; then
   exit
 fi
 
-if [[ $# -ne 2 ]]; then
-  echo "usage: $0 <host> <target-address> | $0 mac" >&2
+if [[ $# -ne 1 ]]; then
+  echo "usage: $0 <host> | $0 mac" >&2
   exit 1
 fi
 
 host=$1
-target=$2
 
 case "$host" in
   atx | worker | o11y | router | pc) ;;
@@ -24,11 +23,14 @@ case "$host" in
     ;;
 esac
 
+target=$(nix eval --raw --file "$flake_dir/inventory.nix" "hosts.$host.ipv4")
 remote="veeti@$target"
 
-flake_path=$(nix flake archive --json --to "ssh-ng://$remote" "path:$flake_dir" | jq -er '.path')
+toplevel=$(nix build --no-link --print-out-paths \
+  "path:$flake_dir#nixosConfigurations.$host.config.system.build.toplevel")
+
+nix copy --substitute-on-destination --no-check-sigs --to "ssh-ng://$remote" "$toplevel"
 
 ssh -o BatchMode=yes "$remote" \
-  sudo -n nixos-rebuild switch \
-    --flake "$flake_path#$host" \
-    --max-jobs 2 --cores 2
+  "sudo -n nix build --no-link --profile /nix/var/nix/profiles/system $toplevel \
+    && sudo -n $toplevel/bin/switch-to-configuration switch"
