@@ -697,11 +697,11 @@
         "nixpkgs": "nixpkgs_6"
       },
       "locked": {
-        "lastModified": 1797722246,
-        "narHash": "sha256-5Izkusj17vQ4SJ4w+VP6EG7WkwsocBGlscKe5L4btOI=",
+        "lastModified": 1797782759,
+        "narHash": "sha256-VzD1AHW3FClsvXj9o6ovJdklb/bJ3slm0AfxhZplQz0=",
         "ref": "refs/heads/master",
-        "rev": "4401e895ee837ace3bf1ee612fc8615971baa965",
-        "revCount": 90,
+        "rev": "f3ef24f0ae4d7a7dfaa88a2313c5f7af77dc6345",
+        "revCount": 91,
         "type": "git",
         "url": "file:///home/veeti/code/secrets"
       },
