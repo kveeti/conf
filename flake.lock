@@ -333,11 +333,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1797728638,
-        "narHash": "sha256-El2PL5b4ryoxxh7oTae+A+vmaEQuJqKUWR7eQU/qiwY=",
+        "lastModified": 1797771504,
+        "narHash": "sha256-POfRdjItj2rqigNDgdAekifoEQ/tLLe84mdNsZD1wfw=",
         "owner": "kveeti",
         "repo": "mov",
-        "rev": "c3abcc9ed8b26cd1b155021a1efcf8e4792dcf63",
+        "rev": "e6b8d46b6417791dbc2c2ba848aec9a2056e22f3",
         "type": "github"
       },
       "original": {
