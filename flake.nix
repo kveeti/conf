@@ -46,6 +46,11 @@
 
     secrets-pc.follows = "secrets";
 
+    llama-cpp = {
+      url = "github:ggml-org/llama.cpp/v1.1.1";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
+
     nix-homebrew.url = "github:zhaofengli/nix-homebrew";
 
     nixpkgs-darwin.url = "github:NixOS/nixpkgs/nixpkgs-26.05-darwin";
@@ -65,7 +70,7 @@
     secrets-router.follows = "secrets";
   };
 
-  outputs = { self, nixpkgs, nixpkgs-darwin, nixpkgs-unstable, nix-darwin, nix-homebrew, agenix, nixvim, disko, lanzaboote, money, mov, food, rss, tasks, weather, pt, microvm, home-manager, secrets, secrets-atx, secrets-worker, secrets-o11y, secrets-router, secrets-pc }:
+  outputs = { self, nixpkgs, nixpkgs-darwin, nixpkgs-unstable, nix-darwin, nix-homebrew, agenix, nixvim, disko, lanzaboote, money, mov, food, rss, tasks, weather, pt, microvm, home-manager, secrets, secrets-atx, secrets-worker, secrets-o11y, secrets-router, secrets-pc, llama-cpp }:
     let
       inventory = import ./inventory.nix;
       routerInventory = import ./hosts/router/inventory.nix { inherit inventory; lib = nixpkgs.lib; };
@@ -184,7 +189,7 @@
           ];
           specialArgs = {
             inherit inventory;
-            inputs = { inherit lanzaboote; };
+            inputs = { inherit lanzaboote llama-cpp; };
             pkgs-unstable = import nixpkgs-unstable { system = "x86_64-linux"; };
             keys = (import secrets-pc).keys;
           };

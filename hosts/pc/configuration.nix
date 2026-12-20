@@ -8,6 +8,7 @@
       ./secureboot.nix
       ./single-signon.nix
       ./agent-vm.nix
+      ./llama-server.nix
       ./audio.nix
       ../../modules/telemetry/metrics.nix
       inputs.lanzaboote.nixosModules.lanzaboote

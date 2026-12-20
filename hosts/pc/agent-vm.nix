@@ -11,8 +11,8 @@ in {
     "d ${workspaceDir} 0700 veeti users -"
   ];
 
-  # A private bridge with only the guest attached. Internet egress is routed
-  # through the host with NAT and the destination restrictions below.
+  # A private bridge with only the guest attached. The guest has no internet
+  # access; it can only reach the llama.cpp proxy on the host.
   systemd.network.enable = true;
   # NetworkManager manages the PC's uplink; don't make activation wait for the
   # isolated VM bridge (which has no carrier until the VM starts).
@@ -43,16 +43,7 @@ in {
     };
   };
 
-  # IPv4-only egress; guest access to host/LAN services remains blocked.
-  boot.kernel.sysctl = {
-    "net.ipv4.ip_forward" = 1;
-    "net.ipv6.conf.all.forwarding" = 0;
-  };
-
   networking.firewall.filterForward = true;
-  networking.firewall.extraForwardRules = ''
-    iifname "br-pi-agent" ip saddr ${guestAddress} oifname { "enp10s0", "wlp9s0" } accept
-  '';
   networking.firewall.extraInputRules = ''
     iifname "br-pi-agent" ip saddr ${guestAddress} ip daddr ${hostAddress} tcp dport 8080 accept
   '';
@@ -69,26 +60,10 @@ in {
         iifname "br-pi-agent" ip saddr ${guestAddress} ip daddr ${hostAddress} tcp dport 8080 accept
         iifname "br-pi-agent" drop
       }
-      set non_public_ipv4 {
-        type ipv4_addr; flags interval;
-        elements = {
-          0.0.0.0/8, 10.0.0.0/8, 100.64.0.0/10, 127.0.0.0/8,
-          169.254.0.0/16, 172.16.0.0/12, 192.0.0.0/24,
-          192.0.2.0/24, 192.168.0.0/16, 198.18.0.0/15,
-          198.51.100.0/24, 203.0.113.0/24, 224.0.0.0/4, 240.0.0.0/4
-        }
-      }
       chain forward {
         type filter hook forward priority -10; policy accept;
-        iifname "br-pi-agent" ip daddr @non_public_ipv4 drop
-        iifname "br-pi-agent" ip saddr ${guestAddress} oifname { "enp10s0", "wlp9s0" } accept
         iifname "br-pi-agent" drop
-        oifname "br-pi-agent" ip daddr ${guestAddress} ct state established ct direction reply accept
         oifname "br-pi-agent" drop
-      }
-      chain postrouting {
-        type nat hook postrouting priority srcnat; policy accept;
-        ip saddr ${guestAddress} oifname { "enp10s0", "wlp9s0" } masquerade
       }
     '';
   };
@@ -220,7 +195,7 @@ in {
           };
 
           environment.systemPackages = with pkgs; [
-            pkgs-unstable.pi-coding-agent
+            (pkgs-unstable.callPackage ./pi-coding-agent.nix { })
             pkgs-unstable.opencode
             nodejs
             pnpm
