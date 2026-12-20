@@ -68,5 +68,10 @@ in {
       extraDomainNames = [ "*.internal.veetik.com" ];
       group = config.services.nginx.group;
     };
+    certs."share.veetik.com" = {
+      domain = "share.veetik.com";
+      extraDomainNames = [ "*.share.veetik.com" ];
+      group = config.services.nginx.group;
+    };
   };
 }

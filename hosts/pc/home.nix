@@ -46,10 +46,10 @@ in
 
   home.packages = with pkgs; [
     chromium
+    kicad
     nvtopPackages.amd
     obs-studio
     prismlauncher
-    (llama-cpp.override { vulkanSupport = true; })
   ];
 
   xdg.dataFile."icons/breeze_cursors".source = "${pkgs.kdePackages.breeze}/share/icons/breeze_cursors";
@@ -83,8 +83,37 @@ in
     Host worker
       HostName ${inventory.hosts.worker.ipv4}
 
+    Host worker-share
+      HostName ${inventory.hosts.worker.ipv4}
+      User share
+      IdentityFile ~/.ssh/id_share
+      IdentitiesOnly yes
+
     Host o11y
       HostName ${inventory.hosts.o11y.ipv4}
+  '';
+
+  programs.zsh.initContent = ''
+    share() {
+      local port="$1"
+      local duration="''${2:-2h}"
+      if [[ ! "$port" =~ ^[0-9]+$ ]] || (( port < 1 || port > 65535 )); then
+        echo "usage: share <port> [duration]" >&2
+        return 1
+      fi
+
+      local token
+      token=$(head -c 16 /dev/urandom | base32 | tr 'A-Z' 'a-z' | tr -d '=')
+      local sock="/run/share/$token.sock"
+
+      echo "https://$token.share.veetik.com (expires in $duration)"
+      timeout --foreground "$duration" ssh -N \
+        -o ExitOnForwardFailure=yes \
+        -o ServerAliveInterval=30 \
+        -o ServerAliveCountMax=3 \
+        -R "$sock:127.0.0.1:$port" \
+        worker-share
+    }
   '';
 
   home.file.".config/jellyfin-mpv-shim/mpv.conf".text = ''

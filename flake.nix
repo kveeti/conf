@@ -155,6 +155,7 @@
           hostName = "worker";
           specialArgs = {
             adminKeys = (import secrets-worker).keys.sshAdmins;
+            shareKeys = (import secrets-worker).keys.sshShare;
             inherit food money mov pt rss tasks weather;
           };
           modules = [

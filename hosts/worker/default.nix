@@ -26,6 +26,7 @@ in {
     ./radicale.nix
     ./tls.nix
     ./rss.nix
+    ./share.nix
     ./shared-folder.nix
     ./tasks.nix
     ./weather.nix
