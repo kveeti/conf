@@ -19,6 +19,8 @@ in {
     settings = {
       security.secret_key = "SW2YcwTIb9zpOOhoPsMm";
 
+      dashboards.default_home_dashboard_path = "${./dashboards/overview.json}";
+
       server = {
         http_addr = "127.0.0.1";
         http_port = ports.grafana;
